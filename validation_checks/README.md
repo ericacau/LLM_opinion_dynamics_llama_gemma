@@ -57,6 +57,12 @@ python validation_checks/surrogate/claims.py REAL                     # qualitat
 
 `EXT`, `SIM`, `REAL` and `OUT` are output folders of your choice. `pah.py` generates the new networks (BA-homophily, Karimi et al. 2018). Seeds are fixed. The CSV and PDF files in the folder are the outputs reported in the paper (10 LLM runs per configuration, including the completed run 9 below).
 
+Saved outputs (`surrogate/outputs/`), so the figures and tables can be rebuilt without rerunning the simulations: pass `outputs/sim` as `SIM` and `outputs/realizations` as `REAL`.
+
+- `sim/{model}_{cond}_{kernel}_min{m}_h{h}.npy`: surrogate runs on the paper's networks, as an array of shape (run, iteration 0–100, opinion 0–6) giving the number of agents in each opinion. `kernel` is K0, K1 or K2; the `_loo` variants estimate the kernel without the network being simulated.
+- `realizations/{model}_{cond}_N{N}_min{m}_h{h}.npz`: surrogate runs on new networks. `fin` (realization, run) is the final mean opinion; `traj` (realization, iteration) is the mean trajectory; `dist` (realization, opinion) is the final opinion distribution.
+- The same files also hold the **new networks**: `edges` (realization, edge, 2) lists node pairs, and `minority` (realization, node) marks the Strongly Agree group with 1. That is 20 networks per configuration at N = 100 and 5 at N = 1000, generated separately for each model and condition. Rerunning `realizations.py` reproduces these files exactly.
+
 ## 4. Decomposition of the opinion shift by update rule (`decomposition/`, Discussion)
 
 | Step | Command | Output |
