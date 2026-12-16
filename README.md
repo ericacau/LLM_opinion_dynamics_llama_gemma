@@ -13,6 +13,7 @@ This repository accompanies the study of LLM opinion dynamics on networks with d
 | `analysis/validation/reference_outputs/` | Deposited null-model reference outputs, grouped by parameter setting. |
 | `analysis/validation/statistical_outputs/` | Saved statistical results and significant-cell tables. |
 | `provenance/` | Zenodo archive checksums and SHA-256 manifest of the imported files. |
+| `validation_checks/` | Second-round review analyses: answer parsing and update-rule checks (Appendix F), manual annotation, surrogate kernel model, and decomposition of the opinion shift. It also holds the completed Gemma run 9 log. See `validation_checks/README.md`. |
 | `results/` | Local raw-data directory, populated by extracting the Zenodo download; ignored by Git. |
 
 The historical [`submission` tag](https://github.com/ericacau/LLM_opinion_dynamics_llama_gemma/tree/submission) remains unchanged. This updated layout replaces the older root-level simulator and analysis layout; run the commands below from this repository's root. Historical files remain available in Git history.
